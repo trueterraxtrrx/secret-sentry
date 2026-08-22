@@ -1,0 +1,6 @@
+build/
+*.exe
+*.obj
+*.pdb
+*.ilk
+tests/history_repo/
