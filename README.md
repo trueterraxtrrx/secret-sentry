@@ -100,6 +100,27 @@ files and anything over 5MB are skipped automatically.
   strings (hashes, generated IDs), and tune `--min-entropy` or
   `.secretsentryignore` accordingly.
 
+## Roadmap
+
+### Already implemented
+
+- Working-tree scan plus full git-history scan (`--history`), so a secret
+  removed from HEAD but still in a past commit gets caught.
+- 11 built-in detection rules (AWS, GitHub, GitLab, Slack, Stripe, Google,
+  JWTs, PEM private keys) plus entropy-checked generic `key = value` matching.
+- Placeholder denylist and Shannon-entropy threshold to cut false positives
+  on the generic rules.
+- `.secretsentryignore` path exclusions, JSON/table output, CI-friendly exit
+  codes.
+
+### Will be implemented
+
+- Full glob support in `.secretsentryignore` (currently plain substrings).
+- Incremental history scanning — cache already-scanned commits instead of
+  re-walking full history on every CI run.
+- Pluggable custom rules via a config file, instead of only the 11 built-ins.
+- A ready-made pre-commit hook script.
+
 ## License
 
 MIT
